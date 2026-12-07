@@ -32,7 +32,7 @@ export function Skills() {
           <div className="mt-10 space-y-8">
             {Object.entries(stack).map(([category, items]) => (
               <div key={category}>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-electric-teal)] mb-3 flex items-center gap-2">
+                <p className="font-mono text-mono-xs uppercase tracking-[0.18em] text-[color:var(--color-electric-teal)] mb-3 flex items-center gap-2">
                   {category}
                   <NsibidiGlyph variant="wave" size={12} color="teal" animate />
                 </p>

@@ -150,6 +150,21 @@ hr.uli-rule {
   margin: 4rem 0;
 }
 
+/* Keyboard focus — visible, branded, never removed */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-solar-gold);
+  outline-offset: 2px;
+  border-radius: var(--radius-tight);
+}
+
+/* Ragged edges are a bug: balance headings, prettify running text */
+:where(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+:where(p, li, figcaption, blockquote) {
+  text-wrap: pretty;
+}
+
 /* Reduced motion respect */
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -110,8 +110,8 @@ export default function ToolsPage() {
                   <span
                     className={
                       comingSoon
-                        ? "font-mono text-[10px] tracking-wider text-mute bg-line px-2 py-1 rounded"
-                        : "font-mono text-[10px] tracking-wider text-electric-teal bg-electric-teal/10 px-2 py-1 rounded"
+                        ? "font-mono text-mono-xs tracking-wider text-mute bg-line px-2 py-1 rounded"
+                        : "font-mono text-mono-xs tracking-wider text-electric-teal bg-electric-teal/10 px-2 py-1 rounded"
                     }
                   >
                     {comingSoon ? "COMING SOON" : tool.badge}

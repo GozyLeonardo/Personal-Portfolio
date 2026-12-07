@@ -104,7 +104,7 @@ function ScoreRing({
           {unavailable ? "—" : score}
         </motion.span>
       </div>
-      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-mute)]">
+      <span className="font-mono text-mono-xs uppercase tracking-[0.18em] text-[color:var(--color-mute)]">
         {label}
       </span>
     </motion.div>
@@ -151,11 +151,11 @@ function IssueCard({
     >
       <div className="flex items-center gap-3 mb-2">
         <span
-          className={`px-2 py-0.5 rounded font-mono text-[10px] uppercase tracking-wider ${style.badge}`}
+          className={`px-2 py-0.5 rounded font-mono text-mono-xs uppercase tracking-wider ${style.badge}`}
         >
           {style.label}
         </span>
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--color-mute)]">
+        <span className="font-mono text-mono-xs uppercase tracking-[0.14em] text-[color:var(--color-mute)]">
           {issue.category}
         </span>
       </div>
@@ -338,7 +338,7 @@ export function SignalLens() {
                   <span className="font-mono text-xs uppercase tracking-[0.18em] text-[color:var(--color-solar-gold)]">
                     Diagnostic Report
                   </span>
-                  <span className="ml-auto font-mono text-[10px] text-[color:var(--color-mute)]">
+                  <span className="ml-auto font-mono text-mono-xs text-[color:var(--color-mute)]">
                     {new URL(result.url).hostname}
                   </span>
                 </div>
@@ -383,7 +383,7 @@ export function SignalLens() {
                       <p className="font-mono text-lg text-[color:var(--color-warm-off-white)]">
                         {m.value}
                       </p>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--color-mute)]">
+                      <p className="font-mono text-mono-xs uppercase tracking-[0.14em] text-[color:var(--color-mute)]">
                         {m.label}
                       </p>
                     </div>

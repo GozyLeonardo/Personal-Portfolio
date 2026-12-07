@@ -1,16 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import { cn } from "@/lib/utils";
 
 export function EmailCapture() {
   const [email, setEmail] = useState("");
+  const [touched, setTouched] = useState(false);
   const [status, setStatus] = useState<"idle" | "saving" | "done" | "error">(
     "idle"
   );
 
+  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+  const showInvalid = touched && email.trim().length > 0 && !valid;
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!email.trim()) return;
+    setTouched(true);
+    if (!valid) return;
     setStatus("saving");
     try {
       const r = await fetch("/api/lead", {
@@ -41,31 +47,46 @@ export function EmailCapture() {
       </div>
 
       {status === "done" ? (
-        <p className="text-sm font-mono text-electric-teal md:text-right">
+        <p role="status" className="text-sm font-mono text-electric-teal md:text-right">
           You&apos;re in. Talk soon.
         </p>
       ) : (
-        <form onSubmit={submit} className="flex flex-col sm:flex-row gap-3">
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@email.com"
-            aria-label="Email address"
-            className="flex-1 bg-surface border border-line rounded-xl px-4 py-3 text-warm-off-white placeholder:text-mute/60 focus:outline-none focus:border-solar-gold/50 transition-colors text-sm"
-          />
+        <form onSubmit={submit} noValidate className="flex flex-col sm:flex-row gap-3">
+          <div className="flex-1">
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              onBlur={() => setTouched(true)}
+              placeholder="you@email.com"
+              aria-label="Email address"
+              aria-invalid={showInvalid || status === "error" ? true : undefined}
+              aria-describedby={showInvalid ? "email-error" : undefined}
+              className={cn(
+                "w-full bg-surface border rounded-xl px-4 py-3 text-warm-off-white placeholder:text-mute/60 transition-colors text-sm",
+                showInvalid
+                  ? "border-red-400/70"
+                  : "border-line focus:border-solar-gold/50",
+              )}
+            />
+            {showInvalid && (
+              <p id="email-error" role="alert" className="mt-2 text-xs text-red-400">
+                That address is missing something. Check the format.
+              </p>
+            )}
+          </div>
           <button
             type="submit"
-            disabled={status === "saving" || !email.trim()}
-            className="bg-solar-gold text-foundation font-display font-bold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap text-sm"
+            disabled={status === "saving" || !valid}
+            className="bg-solar-gold text-foundation font-display font-bold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap text-sm self-start"
           >
             {status === "saving" ? "Saving..." : "Keep me posted"}
           </button>
         </form>
       )}
       {status === "error" && (
-        <p className="text-xs text-red-400 md:text-right">
-          Couldn&apos;t save — try again.
+        <p role="alert" className="text-xs text-red-400 md:text-right">
+          Couldn&apos;t save. Try again in a moment.
         </p>
       )}
     </div>

@@ -15,7 +15,7 @@ export function QuizProgress({ current, total }: QuizProgressProps) {
 
   return (
     <div className="w-full">
-      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-mute)]">
+      <div className="flex items-center justify-between font-mono text-mono-xs uppercase tracking-[0.18em] text-[color:var(--color-mute)]">
         <span>Question {current + 1} of {total}</span>
         <span>{pct}%</span>
       </div>

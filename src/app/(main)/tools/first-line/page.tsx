@@ -113,7 +113,7 @@ export default function FirstLinePage() {
                     >
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1">
-                          <span className="font-mono text-[10px] text-solar-gold/70 tracking-wider">
+                          <span className="font-mono text-mono-xs text-solar-gold/70 tracking-wider">
                             LINE {i + 1}
                           </span>
                           <p className="text-warm-off-white mt-2 leading-relaxed">

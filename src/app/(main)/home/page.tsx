@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
+import { WordReveal } from "@/components/motion/WordReveal";
 import { About } from "@/components/sections/About";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
@@ -22,6 +23,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <WordReveal
+        eyebrow="The position"
+        text="Proof is not a pitch. It is a system still running a year after the invoice cleared."
+      />
       <About />
       <Projects />
       <Skills />

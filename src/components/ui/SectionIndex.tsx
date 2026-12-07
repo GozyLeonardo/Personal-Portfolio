@@ -25,7 +25,7 @@ export function SectionIndex({
   return (
     <p
       className={cn(
-        "font-mono text-[10px] uppercase tracking-[0.22em]",
+        "font-mono text-mono-xs uppercase tracking-[0.22em]",
         "text-[color:var(--color-mute)]",
         "flex items-center gap-3 flex-wrap",
         className,

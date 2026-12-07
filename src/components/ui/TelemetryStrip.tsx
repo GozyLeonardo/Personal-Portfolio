@@ -29,7 +29,7 @@ export function TelemetryStrip({
     <div
       className={cn(
         "flex flex-wrap items-center w-full",
-        "font-mono text-[10px] uppercase tracking-[0.22em]",
+        "font-mono text-mono-xs uppercase tracking-[0.22em]",
         "text-[color:var(--color-mute)]",
         alignClass,
         className,

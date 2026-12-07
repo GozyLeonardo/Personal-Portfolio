@@ -233,7 +233,7 @@ export function SignalChat() {
                   <p className="text-sm font-headline text-[color:var(--color-warm-off-white)]">
                     The Signal
                   </p>
-                  <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[color:var(--color-mute)]">
+                  <p className="text-mono-xs font-mono uppercase tracking-[0.14em] text-[color:var(--color-mute)]">
                     {isInactive ? "Coming soon" : "Ask anything"}
                   </p>
                 </div>

@@ -225,7 +225,7 @@ lawrencenwuzor.com
             {generated ? (
               <div className="rounded-2xl bg-surface border border-line p-8 sticky top-24">
                 <div className="border-b border-line pb-6 mb-6">
-                  <p className="font-mono text-solar-gold/70 text-[10px] tracking-[0.3em] uppercase">
+                  <p className="font-mono text-solar-gold/70 text-mono-xs tracking-[0.3em] uppercase">
                     Proposal
                   </p>
                   <h3 className="font-display text-2xl font-bold text-warm-off-white mt-2">

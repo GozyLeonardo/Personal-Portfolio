@@ -285,10 +285,10 @@ function VentureCard({ v, idx }: { v: Venture; idx: number }) {
       />
 
       <div className="flex items-center justify-between mb-6">
-        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[color:var(--color-solar-gold)]">
+        <span className="font-mono text-mono-xs uppercase tracking-[0.22em] text-[color:var(--color-solar-gold)]">
           {v.code} / 017
         </span>
-        <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-mute)]">
+        <span className="flex items-center gap-2 font-mono text-mono-xs uppercase tracking-[0.18em] text-[color:var(--color-mute)]">
           <span
             className={`inline-block w-1.5 h-1.5 rounded-full${isLive ? " animate-ping-dot" : ""}`}
             style={{ background: dotColor }}
@@ -311,7 +311,7 @@ function VentureCard({ v, idx }: { v: Venture; idx: number }) {
         {v.summary}
       </p>
 
-      <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[11px] font-mono uppercase tracking-[0.12em]">
+      <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-mono-xs font-mono uppercase tracking-[0.12em]">
         <dt className="text-[color:var(--color-mute)]">Role</dt>
         <dd className="text-[color:var(--color-warm-off-white)]">{v.role}</dd>
         <dt className="text-[color:var(--color-mute)]">Year</dt>
@@ -323,7 +323,7 @@ function VentureCard({ v, idx }: { v: Venture; idx: number }) {
               {v.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="font-mono text-[10px] px-2 py-0.5 border border-[color:var(--color-line)] rounded text-[color:var(--color-mute)]"
+                  className="font-mono text-mono-xs px-2 py-0.5 border border-[color:var(--color-line)] rounded text-[color:var(--color-mute)]"
                 >
                   {tech}
                 </span>
@@ -373,7 +373,7 @@ export function Projects() {
 
         {/* Live builds */}
         <div className="mt-16">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[color:var(--color-electric-teal)] flex items-center gap-2">
+          <p className="font-mono text-mono-xs uppercase tracking-[0.22em] text-[color:var(--color-electric-teal)] flex items-center gap-2">
             <span className="inline-block w-1.5 h-1.5 rounded-full animate-ping-dot" style={{ background: "var(--color-electric-teal)" }} />
             Live
           </p>
@@ -388,7 +388,7 @@ export function Projects() {
 
         {/* In build */}
         <div className="mt-20">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[color:var(--color-solar-gold)] flex items-center gap-2">
+          <p className="font-mono text-mono-xs uppercase tracking-[0.22em] text-[color:var(--color-solar-gold)] flex items-center gap-2">
             <span className="inline-block w-1.5 h-1.5 rounded-full" style={{ background: "var(--color-solar-gold)" }} />
             In build
           </p>

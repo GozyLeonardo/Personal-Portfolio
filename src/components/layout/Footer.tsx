@@ -14,6 +14,7 @@ const linkGroups = [
       { href: "/writing", label: "Writing" },
       { href: "/empire", label: "Empire" },
       { href: "/privacy", label: "Privacy" },
+      { href: "/terms", label: "Terms" },
     ],
   },
   {
@@ -78,7 +79,7 @@ export function Footer() {
           </p>
         </div>
 
-        <p className="mt-12 text-center font-mono text-[10px] uppercase tracking-[0.36em] text-[color:var(--color-solar-gold)]">
+        <p className="mt-12 text-center font-mono text-mono-xs uppercase tracking-[0.36em] text-[color:var(--color-solar-gold)]">
           — End of Transmission —
         </p>
       </div>

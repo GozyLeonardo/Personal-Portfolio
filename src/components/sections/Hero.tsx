@@ -63,7 +63,7 @@ export function Hero() {
             </div>
 
             {/* Live builds shipped so far — the done list */}
-            <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-mute)] flex flex-wrap items-center gap-x-5 gap-y-2">
+            <p className="mt-8 font-mono text-mono-xs uppercase tracking-[0.18em] text-[color:var(--color-mute)] flex flex-wrap items-center gap-x-5 gap-y-2">
               <span className="text-[color:var(--color-solar-gold)]">Live builds</span>
               <a
                 href="https://benlaz.com"

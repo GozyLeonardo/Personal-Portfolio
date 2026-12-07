@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 interface AnimatedHairlineProps {
@@ -9,13 +9,19 @@ interface AnimatedHairlineProps {
 }
 
 export function AnimatedHairline({ className, delay = 0 }: AnimatedHairlineProps) {
+  const reduce = useReducedMotion();
+
   return (
     <motion.div
       className={cn(className)}
       aria-hidden="true"
-      initial={{ scaleX: 0 }}
+      initial={reduce ? false : { scaleX: 0 }}
       animate={{ scaleX: 1 }}
-      transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1], delay }}
+      transition={
+        reduce
+          ? { duration: 0 }
+          : { duration: 1.4, ease: [0.22, 1, 0.36, 1], delay }
+      }
       style={{
         originX: 0,
         height: "1px",

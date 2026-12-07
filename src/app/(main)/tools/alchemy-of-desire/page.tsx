@@ -36,7 +36,7 @@ function BSection({
         <span className="font-mono text-xs text-[color:var(--color-solar-gold)] w-7">
           {num}
         </span>
-        <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-[color:var(--color-electric-teal)]">
+        <span className="font-mono text-mono-xs tracking-[0.15em] uppercase text-[color:var(--color-electric-teal)]">
           {label}
         </span>
       </div>
@@ -62,7 +62,7 @@ function BlueprintPreview({ bp }: { bp: SoulBlueprint }) {
   return (
     <div className="rounded-2xl bg-white border border-stone-200 p-8 md:p-10 text-left shadow-2xl shadow-black/30">
       <div className="mb-8">
-        <p className="font-mono text-[11px] tracking-[0.3em] uppercase text-[color:var(--color-solar-gold)]">
+        <p className="font-mono text-mono-xs tracking-[0.3em] uppercase text-[color:var(--color-solar-gold)]">
           Alchemy of Desire
         </p>
         {bp.name && (
@@ -125,7 +125,7 @@ function BlueprintPreview({ bp }: { bp: SoulBlueprint }) {
         <BSection num="06" label="Values — Authentic vs. Inherited">
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <p className="font-mono text-[11px] uppercase text-[color:var(--color-solar-gold)] mb-1">
+              <p className="font-mono text-mono-xs uppercase text-[color:var(--color-solar-gold)] mb-1">
                 Truly Yours
               </p>
               {bp.authenticValues.map((v, i) => (
@@ -133,7 +133,7 @@ function BlueprintPreview({ bp }: { bp: SoulBlueprint }) {
               ))}
             </div>
             <div>
-              <p className="font-mono text-[11px] uppercase text-neutral-400 mb-1">
+              <p className="font-mono text-mono-xs uppercase text-neutral-400 mb-1">
                 Inherited
               </p>
               {bp.inheritedValues.map((v, i) => (
@@ -168,7 +168,7 @@ function BlueprintPreview({ bp }: { bp: SoulBlueprint }) {
             ).map(([label, value]) =>
               value ? (
                 <div key={label}>
-                  <span className="font-mono text-[11px] uppercase text-[color:var(--color-electric-teal)]">
+                  <span className="font-mono text-mono-xs uppercase text-[color:var(--color-electric-teal)]">
                     {label}
                   </span>
                   <p className="text-neutral-600 text-sm">{value}</p>
@@ -220,7 +220,7 @@ function BlueprintPreview({ bp }: { bp: SoulBlueprint }) {
               ).map(([label, value]) =>
                 value ? (
                   <div key={label}>
-                    <span className="font-mono text-[11px] uppercase text-[color:var(--color-electric-teal)]">
+                    <span className="font-mono text-mono-xs uppercase text-[color:var(--color-electric-teal)]">
                       {label}
                     </span>
                     <p className="text-neutral-600 text-sm">{value}</p>
@@ -243,7 +243,7 @@ function BlueprintPreview({ bp }: { bp: SoulBlueprint }) {
             )}
             {bp.covenant.dailyPractice && (
               <p className="text-neutral-500 text-sm mt-3">
-                <span className="font-mono uppercase text-[11px] text-neutral-400">
+                <span className="font-mono uppercase text-mono-xs text-neutral-400">
                   Daily practice —{" "}
                 </span>
                 {bp.covenant.dailyPractice}
@@ -464,10 +464,10 @@ export default function AlchemyOfDesirePage() {
                     {/* Progress */}
                     <div className="mb-8">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-electric-teal">
+                        <span className="font-mono text-mono-xs tracking-[0.2em] uppercase text-electric-teal">
                           Step {step + 1}
                         </span>
-                        <span className="font-mono text-[11px] text-mute">
+                        <span className="font-mono text-mono-xs text-mute">
                           {LAYERS[layerIndex]}
                         </span>
                       </div>

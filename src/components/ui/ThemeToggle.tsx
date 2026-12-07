@@ -31,6 +31,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       type="button"
       onClick={toggle}
       aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      aria-pressed={theme === "light"}
       className={cn(
         "inline-flex items-center justify-center p-2 rounded-[var(--radius-tight)]",
         "border border-[color:var(--color-line)]",

@@ -108,10 +108,10 @@ export function Empire() {
                   </span>
 
                   <div className="flex items-center justify-between mb-6 gap-4">
-                    <span className="font-mono text-[9px] uppercase tracking-[0.22em] px-2 py-0.5 border border-[color:var(--color-solar-gold)] text-[color:var(--color-solar-gold)] rounded">
+                    <span className="font-mono text-mono-xs uppercase tracking-[0.22em] px-2 py-0.5 border border-[color:var(--color-solar-gold)] text-[color:var(--color-solar-gold)] rounded">
                       {d.code}
                     </span>
-                    <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-mute)]">
+                    <span className="flex items-center gap-2 font-mono text-mono-xs uppercase tracking-[0.18em] text-[color:var(--color-mute)]">
                       <span
                         className={`inline-block w-1.5 h-1.5 rounded-full${isPrivate ? " animate-ping-dot" : ""}`}
                         style={{ background: dotColor }}
@@ -133,7 +133,7 @@ export function Empire() {
                         {d.body}
                       </p>
 
-                      <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[11px] font-mono uppercase tracking-[0.12em]">
+                      <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-mono-xs font-mono uppercase tracking-[0.12em]">
                         <dt className="text-[color:var(--color-mute)]">Role</dt>
                         <dd className="text-[color:var(--color-warm-off-white)]">{d.role}</dd>
                         <dt className="text-[color:var(--color-mute)]">Year</dt>

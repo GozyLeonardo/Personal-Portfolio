@@ -148,7 +148,7 @@ function BuildRow({ b }: { b: Build }) {
             {b.name}
           </h3>
         </div>
-        <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-mute)]">
+        <span className="flex items-center gap-2 font-mono text-mono-xs uppercase tracking-[0.18em] text-[color:var(--color-mute)]">
           <span
             className={`inline-block w-1.5 h-1.5 rounded-full${isLive ? " animate-ping-dot" : ""}`}
             style={{
@@ -201,7 +201,7 @@ export default function ProjectsPage() {
           running, and what is being built right now.
         </p>
 
-        <p className="mt-16 font-mono text-[10px] uppercase tracking-[0.22em] text-[color:var(--color-electric-teal)] flex items-center gap-2">
+        <p className="mt-16 font-mono text-mono-xs uppercase tracking-[0.22em] text-[color:var(--color-electric-teal)] flex items-center gap-2">
           <span
             className="inline-block w-1.5 h-1.5 rounded-full animate-ping-dot"
             style={{ background: "var(--color-electric-teal)" }}
@@ -214,7 +214,7 @@ export default function ProjectsPage() {
           ))}
         </ul>
 
-        <p className="mt-16 font-mono text-[10px] uppercase tracking-[0.22em] text-[color:var(--color-solar-gold)] flex items-center gap-2">
+        <p className="mt-16 font-mono text-mono-xs uppercase tracking-[0.22em] text-[color:var(--color-solar-gold)] flex items-center gap-2">
           <span
             className="inline-block w-1.5 h-1.5 rounded-full"
             style={{ background: "var(--color-solar-gold)" }}

@@ -87,7 +87,7 @@ export function Gate() {
           className="mb-6"
           delay={0.5}
         />
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[color:var(--color-mute)] text-center">
+        <p className="font-mono text-mono-xs uppercase tracking-[0.22em] text-[color:var(--color-mute)] text-center">
           If you came to be impressed, this is the wrong door. The line carries
           through those who build.
         </p>

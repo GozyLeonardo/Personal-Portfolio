@@ -114,7 +114,7 @@ export default function RepurposePage() {
                     >
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1">
-                          <span className="font-mono text-[10px] text-electric-teal tracking-wider bg-electric-teal/10 px-2 py-1 rounded">
+                          <span className="font-mono text-mono-xs text-electric-teal tracking-wider bg-electric-teal/10 px-2 py-1 rounded">
                             {post.label}
                           </span>
                           <p className="text-warm-off-white mt-3 leading-relaxed whitespace-pre-wrap text-sm">

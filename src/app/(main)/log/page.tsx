@@ -25,7 +25,7 @@ export default function LogPage() {
         <SectionReveal>
           <div className="flex items-center justify-between">
             <TerminalLabel>The Build Log</TerminalLabel>
-            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[color:var(--color-mute)]">
+            <span className="font-mono text-mono-xs uppercase tracking-[0.22em] text-[color:var(--color-mute)]">
               {entries.length} entries
             </span>
           </div>
