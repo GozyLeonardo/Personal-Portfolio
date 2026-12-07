@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { usePathname } from "next/navigation";
 
 interface Message {
@@ -33,25 +33,29 @@ function ChatBubble({ message }: { message: Message }) {
 }
 
 function TypingIndicator() {
+  const reduce = useReducedMotion();
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
+      role="status"
+      aria-live="polite"
       className="flex justify-start"
     >
+      <span className="sr-only">Assistant is typing</span>
       <div className="px-4 py-3 rounded-2xl rounded-bl-sm bg-[color:var(--color-surface)] border border-[color:var(--color-line)]">
         <div className="flex gap-1.5">
           {[0, 1, 2].map((i) => (
             <motion.div
               key={i}
               className="w-1.5 h-1.5 rounded-full bg-[color:var(--color-solar-gold)]"
-              animate={{ opacity: [0.3, 1, 0.3] }}
-              transition={{
-                duration: 1,
-                repeat: Infinity,
-                delay: i * 0.2,
-              }}
+              animate={reduce ? { opacity: 0.7 } : { opacity: [0.3, 1, 0.3] }}
+              transition={
+                reduce
+                  ? { duration: 0 }
+                  : { duration: 1, repeat: Infinity, delay: i * 0.2 }
+              }
             />
           ))}
         </div>
@@ -77,6 +81,7 @@ export function SignalChat() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const pathname = usePathname();
+  const reduce = useReducedMotion();
 
   const scrollToBottom = useCallback(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -180,11 +185,13 @@ export function SignalChat() {
             aria-label="Open Signal Chat"
           >
             {/* Pulse ring */}
-            <motion.div
-              className="absolute inset-0 rounded-full border border-[color:var(--color-solar-gold)]/20"
-              animate={{ scale: [1, 1.4, 1.4], opacity: [0.6, 0, 0] }}
-              transition={{ duration: 2.5, repeat: Infinity, ease: "easeOut" }}
-            />
+            {!reduce && (
+              <motion.div
+                className="absolute inset-0 rounded-full border border-[color:var(--color-solar-gold)]/20"
+                animate={{ scale: [1, 1.4, 1.4], opacity: [0.6, 0, 0] }}
+                transition={{ duration: 2.5, repeat: Infinity, ease: [0.22, 1, 0.36, 1] }}
+              />
+            )}
             {/* Inner glyph */}
             <svg
               width="24"
@@ -207,10 +214,10 @@ export function SignalChat() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 20, scale: 0.95 }}
+            animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 20, scale: 0.95 }}
+            transition={{ duration: reduce ? 0.01 : 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="fixed bottom-6 right-6 z-50 w-[380px] max-w-[calc(100vw-48px)] h-[520px] max-h-[calc(100vh-48px)] rounded-2xl border border-[color:var(--color-line)] bg-[color:var(--color-foundation)] shadow-2xl shadow-black/40 flex flex-col overflow-hidden"
           >
             {/* Header */}
@@ -255,7 +262,13 @@ export function SignalChat() {
             </div>
 
             {/* Messages area */}
-            <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
+            <div
+              role="log"
+              aria-live="polite"
+              aria-relevant="additions text"
+              aria-label="Conversation"
+              className="flex-1 overflow-y-auto px-4 py-4 space-y-3"
+            >
               {messages.length === 0 && !isInactive && (
                 <motion.div
                   initial={{ opacity: 0 }}
@@ -353,7 +366,8 @@ export function SignalChat() {
                     }}
                     placeholder="Ask anything..."
                     disabled={isLoading}
-                    className="flex-1 px-4 py-2.5 bg-[color:var(--color-surface)] border border-[color:var(--color-line)] rounded-xl text-sm text-[color:var(--color-warm-off-white)] placeholder:text-[color:var(--color-mute)]/50 focus:outline-none focus:border-[color:var(--color-solar-gold)]/50 transition-colors disabled:opacity-50"
+                    aria-label="Message"
+                    className="flex-1 px-4 py-2.5 bg-[color:var(--color-surface)] border border-[color:var(--color-line)] rounded-xl text-sm text-[color:var(--color-warm-off-white)] placeholder:text-[color:var(--color-mute)]/50 focus:border-[color:var(--color-solar-gold)]/50 transition-colors disabled:opacity-50"
                   />
                   <button
                     onClick={() => sendMessage(input)}
